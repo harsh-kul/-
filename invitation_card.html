@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>श्री शंकर महाराज ध्यानमंदिर - निमंत्रण</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --saffron: #FF6B00;
+      --deep-saffron: #E55000;
+      --gold: #FFD700;
+      --dark-gold: #C8960C;
+      --maroon: #8B0000;
+      --cream: #FFF8E7;
+      --deep-maroon: #5C0000;
+      --white: #FFFFFF;
+      --light-gold: #FFF3CD;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a0000 0%, #3d0000 50%, #1a0000 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animated background diyas */
+    .bg-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFD700, #FF6B00);
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-100px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      width: 100%;
+      background: linear-gradient(180deg, #FFE066 0%, #FFD700 20%, #FFC200 40%, #FFD700 70%, #FFE066 100%);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 3px #C8960C,
+        0 0 0 6px #FFD700,
+        0 0 0 9px #8B0000,
+        0 0 60px rgba(255, 165, 0, 0.6),
+        0 0 120px rgba(255, 100, 0, 0.3);
+      animation: cardGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes cardGlow {
+      from {
+        box-shadow: 0 0 0 3px #C8960C, 0 0 0 6px #FFD700, 0 0 0 9px #8B0000, 0 0 60px rgba(255, 165, 0, 0.6), 0 0 120px rgba(255, 100, 0, 0.3);
+      }
+
+      to {
+        box-shadow: 0 0 0 3px #C8960C, 0 0 0 6px #FFD700, 0 0 0 9px #8B0000, 0 0 80px rgba(255, 200, 0, 0.9), 0 0 160px rgba(255, 120, 0, 0.5);
+      }
+    }
+
+    /* Top mandala border */
+    .top-border {
+      width: 100%;
+      height: 14px;
+      background: repeating-linear-gradient(90deg, #8B0000 0px, #8B0000 8px, #FFD700 8px, #FFD700 16px, #FF6B00 16px, #FF6B00 24px, #FFD700 24px, #FFD700 32px);
+    }
+
+    /* Diyas row */
+    .diyas-row {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      padding: 12px 0 0;
+      animation: fadeInDown 1s ease;
+    }
+
+    .diya {
+      font-size: 28px;
+      animation: flameDance 1.5s ease-in-out infinite alternate;
+    }
+
+    .diya:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+
+    .diya:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+
+    .diya:nth-child(4) {
+      animation-delay: 0.9s;
+    }
+
+    .diya:nth-child(5) {
+      animation-delay: 1.2s;
+    }
+
+    @keyframes flameDance {
+      0% {
+        transform: scale(1) rotate(-3deg);
+        filter: brightness(1);
+      }
+
+      100% {
+        transform: scale(1.15) rotate(3deg);
+        filter: brightness(1.3) drop-shadow(0 0 8px #FF6B00);
+      }
+    }
+
+    .header {
+      text-align: center;
+      padding: 8px 24px 0;
+      animation: fadeInDown 1.2s ease;
+    }
+
+    .subtitle-top {
+      font-size: 13px;
+      font-weight: 700;
+      color: #5C0000;
+      letter-spacing: 1px;
+      line-height: 1.5;
+    }
+
+    .main-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: #8B0000;
+      line-height: 1.2;
+      margin: 6px 0 2px;
+      text-shadow: 2px 2px 0 #FFD700, 3px 3px 0 rgba(139, 0, 0, 0.3);
+      animation: titlePulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+
+      0%,
+      100% {
+        text-shadow: 2px 2px 0 #FFD700, 3px 3px 0 rgba(139, 0, 0, 0.3);
+      }
+
+      50% {
+        text-shadow: 2px 2px 0 #FFD700, 0 0 20px rgba(139, 0, 0, 0.5), 3px 3px 0 rgba(139, 0, 0, 0.3);
+      }
+    }
+
+    .date-section {
+      text-align: center;
+      margin: 4px 0;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .date-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #8B0000, #5C0000);
+      color: #FFD700;
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 900;
+      border: 2px solid #FFD700;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .founded-by {
+      font-size: 12px;
+      color: #5C0000;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* Removed top-right image styles */
+
+    /* Book highlight */
+    .book-banner {
+      margin: 6px 20px;
+      background: linear-gradient(135deg, #8B0000, #C0392B, #8B0000);
+      border-radius: 12px;
+      padding: 10px 20px;
+      text-align: center;
+      border: 2px solid #FFD700;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: bookGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes bookGlow {
+      from {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      to {
+        box-shadow: 0 4px 25px rgba(255, 215, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    .book-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFD700;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Event label */
+    .event-label {
+      text-align: center;
+      padding: 8px 20px 0;
+    }
+
+    .event-main {
+      font-size: 15px;
+      font-weight: 800;
+      color: #8B0000;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.3));
+      border: 2px solid #8B0000;
+      border-radius: 8px;
+      padding: 6px 14px;
+      display: inline-block;
+      animation: fadeIn 1.5s ease;
+    }
+
+    /* Schedule layout */
+    .schedule-flex {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 10px 20px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 12px;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(139, 0, 0, 0.2);
+    }
+
+    .schedule-content {
+      flex: 1;
+    }
+
+    .schedule-side-image {
+      flex-shrink: 0;
+      max-height: 220px;
+      /* Reduced height as requested */
+      width: auto;
+      border-radius: 8px;
+      border: 1.5px solid #FFD700;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(139, 0, 0, 0.2);
+      animation: slideInLeft 0.8s ease both;
+    }
+
+    .schedule-item:last-child {
+      border-bottom: none;
+    }
+
+    .time-badge {
+      background: linear-gradient(135deg, #8B0000, #C0392B);
+      color: #FFD700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .schedule-text {
+      font-size: 12.5px;
+      color: #4a0000;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .schedule-sub {
+      font-size: 11px;
+      color: #6b0000;
+      font-weight: 400;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        transform: translateX(-30px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Ornamental divider */
+    .ornament {
+      text-align: center;
+      font-size: 22px;
+      color: #8B0000;
+      padding: 4px 0;
+      letter-spacing: 6px;
+    }
+
+    /* Publication highlight */
+    .publication {
+      margin: 8px 20px;
+      background: linear-gradient(135deg, #5C0000, #8B0000);
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+      border: 2px solid #FFD700;
+      position: relative;
+      overflow: hidden;
+      animation: pubShimmer 3s ease-in-out infinite;
+    }
+
+    .publication::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 215, 0, 0.15) 50%, transparent 70%);
+      animation: shimmerMove 3s linear infinite;
+    }
+
+    @keyframes shimmerMove {
+      from {
+        transform: rotate(0deg) translateX(-100%);
+      }
+
+      to {
+        transform: rotate(0deg) translateX(100%);
+      }
+    }
+
+    @keyframes pubShimmer {
+
+      0%,
+      100% {
+        border-color: #FFD700;
+      }
+
+      50% {
+        border-color: #FFF8E7;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+      }
+    }
+
+    .pub-label {
+      font-size: 11px;
+      color: #FFD700;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .pub-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #FFD700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+      line-height: 1.3;
+    }
+
+    .pub-time {
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFF8E7;
+      margin-top: 4px;
+    }
+
+    /* Two column section */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 20px;
+    }
+
+    .col-box {
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 2px solid rgba(139, 0, 0, 0.25);
+      animation: fadeInUp 1s ease both;
+    }
+
+    .col-box:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .col-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #8B0000;
+      text-align: center;
+      margin-bottom: 8px;
+      padding: 4px 8px;
+      background: linear-gradient(135deg, #8B0000, #C0392B);
+      color: #FFD700;
+      border-radius: 8px;
+      letter-spacing: 1px;
+    }
+
+    .person-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #5C0000;
+      line-height: 1.4;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .person-desc {
+      font-size: 10px;
+      color: #8B0000;
+      text-align: center;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .person-sep {
+      border: none;
+      border-top: 1px dashed rgba(139, 0, 0, 0.2);
+      margin: 5px 0;
+    }
+
+    /* Inviter */
+    .inviter-section {
+      margin: 8px 20px 14px;
+      background: linear-gradient(135deg, #8B0000, #5C0000);
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      border: 2px solid #FFD700;
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .inviter-label {
+      font-size: 12px;
+      color: #FFD700;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 5px;
+    }
+
+    .inviter-name {
+      font-size: 14px;
+      font-weight: 900;
+      color: #FFF8E7;
+      line-height: 1.5;
+    }
+
+    /* Stars decoration */
+    .stars {
+      text-align: center;
+      font-size: 16px;
+      color: #8B0000;
+      letter-spacing: 4px;
+      margin: 4px 0;
+    }
+
+    /* Bottom border */
+    .bottom-border {
+      width: 100%;
+      height: 14px;
+      background: repeating-linear-gradient(90deg, #8B0000 0px, #8B0000 8px, #FFD700 8px, #FFD700 16px, #FF6B00 16px, #FF6B00 24px, #FFD700 24px, #FFD700 32px);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        transform: translateY(-20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .divider-line {
+      width: 80%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #8B0000, #FFD700, #8B0000, transparent);
+      margin: 6px auto;
+      border-radius: 2px;
+    }
+
+    .speaker-note {
+      font-size: 10.5px;
+      color: #6b0000;
+      font-style: italic;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    /* Venue section */
+    .venue-section {
+      margin: 10px 20px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 12px;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(139, 0, 0, 0.2);
+      text-align: center;
+      animation: fadeInUp 1.4s ease both;
+    }
+
+    .venue-label {
+      font-size: 13px;
+      font-weight: 900;
+      color: #8B0000;
+      margin-bottom: 6px;
+      letter-spacing: 2px;
+    }
+
+    .venue-address {
+      font-size: 12px;
+      color: #5C0000;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .map-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #8B0000, #C0392B);
+      color: #FFD700;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 3px 8px rgba(139, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      border: 1px solid #FFD700;
+      margin-top: 5px;
+    }
+
+    .map-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(139, 0, 0, 0.4);
+      background: linear-gradient(135deg, #C0392B, #8B0000);
+    }
+
+    .map-icon {
+      font-size: 14px;
+    }
+
+    /* Print optimizations */
+    @media print {
+      body {
+        background: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .bg-particles,
+      .stars,
+      .ornament,
+      .diyas-row .diya:not(:nth-child(3)) {
+        display: none !important;
+      }
+
+      .card {
+        box-shadow: none !important;
+        border: 2px solid #8B0000 !important;
+        margin: 10mm auto !important;
+        max-width: 100% !important;
+        width: 160mm !important;
+        border-radius: 10px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        background: #FFD700 !important; /* Solid Gold */
+        filter: none !important;
+      }
+
+      .top-border,
+      .bottom-border {
+        height: 6px !important;
+        background: #8B0000 !important; /* Solid Maroon */
+      }
+
+      .main-title {
+        font-size: 22px !important;
+        margin: 2px 0 !important;
+        text-shadow: none !important;
+        animation: none !important;
+        background: none !important;
+      }
+
+      .date-badge {
+        font-size: 14px !important;
+        padding: 4px 12px !important;
+        background: #8B0000 !important; /* Solid Maroon */
+        color: #FFD700 !important;
+        border-radius: 20px !important;
+        text-shadow: none !important;
+        box-shadow: none !important;
+        animation: none !important;
+      }
+
+      .book-banner,
+      .publication,
+      .inviter-section {
+        margin: 3px 10px !important;
+        padding: 5px !important;
+        background: #8B0000 !important; /* Solid Maroon */
+        color: #FFD700 !important;
+        border: 1px solid #FFD700 !important;
+        box-shadow: none !important;
+        animation: none !important;
+      }
+
+      .book-title,
+      .pub-title,
+      .event-main {
+        color: #FFD700 !important;
+        text-shadow: none !important;
+        background: none !important;
+        animation: none !important;
+      }
+
+      .event-main {
+        background: #FFF8E7 !important; /* Cream */
+        color: #8B0000 !important;
+        border: 1.5px solid #8B0000 !important;
+      }
+
+      .schedule-flex {
+        margin: 3px 10px !important;
+        padding: 8px !important;
+        background: #FFF8E7 !important; /* Cream */
+        border: 1.5px solid #8B0000 !important;
+        gap: 10px !important;
+      }
+
+      .schedule-side-image {
+        width: 90px !important;
+        height: auto !important;
+        box-shadow: none !important;
+        filter: none !important;
+      }
+
+      .time-badge {
+        background: #8B0000 !important; /* Solid Maroon */
+        color: #FFD700 !important;
+        box-shadow: none !important;
+      }
+
+      .two-col {
+        margin: 3px 10px !important;
+        gap: 5px !important;
+      }
+
+      .col-box {
+        background: #FFF8E7 !important; /* Solid Cream */
+        border: 1px solid #8B0000 !important;
+      }
+
+      .col-title {
+        background: #8B0000 !important;
+        color: #FFD700 !important;
+      }
+
+      .venue-section {
+        margin: 3px 10px !important;
+        padding: 5px !important;
+        background: #FFF8E7 !important;
+        border: 1px solid #8B0000 !important;
+      }
+
+      .map-button {
+        display: none !important;
+      }
+
+      .venue-address::after {
+        content: " (Google Maps: https://maps.app.goo.gl/tHtU8CzcnxmsLus2A)";
+        font-size: 10px;
+        color: #8B0000;
+      }
+
+      .diya {
+        text-shadow: none !important;
+      }
+
+      .divider-line {
+        background: #8B0000 !important;
+        height: 1px !important;
+        opacity: 0.5 !important;
+      }
+
+      @page {
+        margin: 5mm;
+        size: A4;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating particles -->
+  <div class="bg-particles" id="particles"></div>
+
+  <div class="card">
+    <!-- Top decorative border -->
+    <div class="top-border"></div>
+
+    <!-- Diyas row -->
+    <div class="diyas-row">
+      <span class="diya">🪔</span>
+      <span class="diya">🪔</span>
+      <span class="diya">🪔</span>
+      <span class="diya">🪔</span>
+      <span class="diya">🪔</span>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+      <div class="subtitle-top">संतवर्य ✦ समर्थ ✦ सद्गुरु ✦ योगीराणा ✦ ज्ञानसागर</div>
+      <div class="main-title">श्री शंकर महाराज ध्यानमंदिर, सोलापूर</div>
+      <div class="founded-by">(सद्गुरु पेंटर काका स्थापित)</div>
+    </div>
+
+    <div class="date-section">
+      <div class="date-badge">२६-०३-२०२६ गुरुवार</div>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <!-- Book highlight -->
+    <div class="book-banner">
+      <div style="font-size:11px; color:#FFD700; letter-spacing:2px; margin-bottom:3px;">✨ भव्य ग्रंथ ✨</div>
+      <div class="book-title">'गुरु संगतीचा दीपस्तंभ – पेंटर काका'</div>
+    </div>
+
+    <!-- Event Label -->
+    <div class="event-label">
+      <div class="event-main">🙏 श्री रामनवमी • दुर्गाष्टमी पेंटर काका जन्मदिन विशेष कार्यक्रम 🙏</div>
+    </div>
+
+    <div class="schedule-flex">
+      <img src="WhatsApp Image 2026-03-23 at 20.27.24.jpeg" alt="Book Cover" class="schedule-side-image">
+      <div class="schedule-content">
+        <div class="schedule-item" style="animation-delay:0.2s">
+          <span class="time-badge">सकाळी ८.०० </span>
+          <div>
+            <div class="schedule-text">धर्मध्वज प्रतिस्थापना</div>
+          </div>
+        </div>
+        <div class="schedule-item" style="animation-delay:0.4s">
+          <span class="time-badge">सकाळी ९.०० </span>
+          <div>
+            <div class="schedule-text">श्रींना अभिषेक</div>
+          </div>
+        </div>
+        <div class="schedule-item" style="animation-delay:0.5s">
+          <span class="time-badge">सकाळी ११.०० </span>
+          <div>
+            <div class="schedule-text">पालखी सोहळा</div>
+          </div>
+        </div>
+        <div class="schedule-item" style="animation-delay:0.6s">
+          <span class="time-badge">सकाळी १२.०० </span>
+          <div>
+            <div class="schedule-text">आरती व प्रसाद</div>
+          </div>
+        </div>
+        <div class="schedule-item" style="animation-delay:0.7s">
+          <span class="time-badge">दुपारी ३.३०</span>
+          <div>
+            <div class="schedule-text">'अवधूत शिरोमणी श्री शंकर महाराज सिद्धामृत' पारायण</div>
+          </div>
+        </div>
+        <div class="schedule-item" style="animation-delay:0.8s">
+          <span class="time-badge">दुपारी ४.०० </span>
+          <div>
+            <div class="schedule-text">गीत रामायणावर भरतनाट्यम</div>
+            <div class="schedule-sub">(मा. श्रीनिवास काटवे व अंबिका ताई काटवे)</div>
+          </div>
+        </div>
+        <div class="schedule-item" style="animation-delay:0.9s">
+          <span class="time-badge">दुपारी ४.३०</span>
+          <div>
+            <div class="schedule-text">प्रभू श्री रामचंद्राच्या दिव्य चरित्रावर प्रवचन</div>
+            <div class="schedule-sub">वक्तेः स. भ. दादासाहेब जाधव (तुळजापूर)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Publication highlight -->
+    <div class="publication">
+      <div class="pub-label">✦ विशेष सोहळा ✦</div>
+      <div class="pub-title">भव्य पुस्तक प्रकाशन सोहळा</div>
+      <div class="pub-time">🕔 सायं. ५.०० वाजता</div>
+    </div>
+
+    <div class="ornament">✦ ✦ ✦ ✦ ✦</div>
+
+    <!-- Two column section -->
+    <div class="two-col">
+      <!-- Shubhaste -->
+      <div class="col-box">
+        <div class="col-title">* शुभहस्ते *</div>
+
+        <div class="person-name">प. पु. सतीश मोहोळकर काका</div>
+        <div class="person-desc">(श्री जोगन विठामाई भक्त)</div>
+        <hr class="person-sep">
+
+        <div class="person-name">प. पु. शुभांगी (माई) बुवा</div>
+        <div class="person-desc">(मठाधिपती, शुभराय मठ)</div>
+        <hr class="person-sep">
+
+        <div class="person-name">डॉ. अनिल सर्जे</div>
+        <div class="person-desc">(संत साहित्य अभ्यासक व आंतरराष्ट्रीय तबला वादक)</div>
+        <hr class="person-sep">
+
+        <div class="person-name">स. भ. प्रसाद दादा कुंटे</div>
+        <div class="person-desc">(संत साहित्य अभ्यासक आणि लेखक सोलापूर)</div>
+        <hr class="person-sep">
+
+        <div class="person-name">स. भ. सुमित्रा ताई जाधव</div>
+        <div class="person-desc">(सोलापूर)</div>
+      </div>
+
+      <!-- Atithi -->
+      <div class="col-box">
+        <div class="col-title">* अतिथि मान्यवर *</div>
+
+        <div class="person-name">मा. श्री अरुण गणपतराव डोंगळे</div>
+        <div class="person-desc">(ज्येष्ठ संचालक, गोकुळ दूध संघ, कोल्हापूर)</div>
+        <hr class="person-sep">
+
+        <div class="person-name">मा. श्री विजय अदोने</div>
+        <div class="person-desc">(जिल्हा सत्र न्यायाधीश)</div>
+        <hr class="person-sep">
+
+        <div class="person-name">मा. श्री कृष्णा मंगलपल्ली</div>
+        <div class="person-desc">(असिस्टंट मॅनेजर, दैनिक लोकमत)</div>
+        <hr class="person-sep">
+
+        <div class="person-name">मा. श्री आनंद बुरबुरे</div>
+        <div class="person-desc">(उद्योगपती)</div>
+      </div>
+    </div>
+
+    <!-- Venue section -->
+    <div class="venue-section">
+      <div class="venue-label">📍 स्थळ 📍</div>
+      <div class="venue-address">
+        शंकर महाराज ध्यानमंदिर,<br>
+        रोहिणी नगर, जुळे सोलापूर, महाराष्ट्र ४१३००८
+      </div>
+      <a href="https://maps.app.goo.gl/tHtU8CzcnxmsLus2A?g_st=aw" target="_blank" class="map-button">
+        <span class="map-icon">🗺️</span> नकाशावर पहा (Google Maps)
+      </a>
+    </div>
+
+    <!-- Inviter -->
+    <div class="inviter-section">
+      <div class="inviter-label">✦ निमंत्रक ✦</div>
+      <div class="inviter-name">गुरुवर्य विकासदादा पाटील</div>
+      <div style="font-size:11px; color:#FFD700; margin-top:3px;">(श्री स्वामी समर्थ मंदिर, घोडबंदर रोड, ठाणे)</div>
+    </div>
+
+    <div class="stars">🌟 ✦ 🌟 ✦ 🌟</div>
+
+    <!-- Bottom decorative border -->
+    <div class="bottom-border"></div>
+  </div>
+
+  <script>
+    // Generate floating particles
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 35; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.width = (Math.random() * 8 + 3) + 'px';
+      p.style.height = p.style.width;
+      p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+      p.style.animationDelay = (Math.random() * 8) + 's';
+      container.appendChild(p);
+    }
+  </script>
+</body>
+
+</html>
